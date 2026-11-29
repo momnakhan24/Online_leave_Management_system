@@ -1,16 +1,15 @@
 # Use Case Specifications
 
-Derived from docs/TEST_BASIS.md. Automated in tests/team/e2e/ (Playwright). Every flow checks what the screen shows
-and the stored records (read back with scripts/e2e_state.py). Test ids in the last column are the Playwright test names.
+| UC | Name | Actor | Workflow | Selected and specified by | Automated by (Playwright) |
+|----|------|-------|----------|---------------------------|---------------------------|
+| UC1 | Apply for leave | Employee | W1 | Momna Khan | Momna Khan |
+| UC2 | Cancel leave | Employee | W1 | Momna Khan | Momna Khan |
+| UC3 | Approve leave | Admin | W2 | Aimen Tasneem | Momna Khan |
+| UC4 | Reject leave | Admin | W2 | Aimen Tasneem | Momna Khan |
+| UC5 | View balance after a decision | Employee (and Admin) | W1 and W2 | Aliyah Ashraf | Momna Khan |
+| UC6 | Log in and out | Employee, Admin | both | Aliyah Ashraf | Momna Khan |
 
-| UC | Name | Actor | Workflow | Owner |
-|----|------|-------|----------|-------|
-| UC1 | Apply for leave | Employee | W1 | Member 1 |
-| UC2 | Cancel leave | Employee | W1 | Member 1 |
-| UC3 | Approve leave | Admin | W2 | Member 2 |
-| UC4 | Reject leave | Admin | W2 | Member 2 |
-| UC5 | View balance after a decision | Employee (and Admin) | W1 and W2 | Member 3 |
-| UC6 | Log in and out | Employee, Admin | both | Member 3 |
+Each member selected two use cases from the documentation and agreed their flows. All six sets of Playwright tests (tests/team/e2e/uc1 to uc6) were written and committed by Momna Khan, which the Git history shows. Aimen and Aliyah review, rerun and explain the tests of their own two use cases.
 
 ## UC1 Apply for leave (FR1, FR2, FR3; BR1, BR2)
 Precondition: emp1 is a user with balance 20 annual, 10 sick, 5 other. Postcondition (success): one Pending application exists and the balance is unchanged.
