@@ -81,3 +81,19 @@ Both formulas agree. V(G) = 7 means 7 linearly independent paths, so at least 7 
 | Hand calculation (CFG) | 7 | this document |
 | SonarQube cyclomatic complexity for this function | (fill in after the Sonar run) | |
 | Explanation of any difference | (fill in) | SonarQube counts constructs such as if, elif, for, while, except, and/or, and ternary expressions; our graph models the same constructs, so a difference would come from a counting rule, not from the code. |
+## Calibration: SonarQube versus hand count on `profile`
+
+Preserved screenshot A03 (evidence/screenshots/A03_sonar_function_complexity.png) shows SonarQube reporting "Function has a complexity of 7" for `profile(request)` in users/views.py (line 129 of the analysed code, line 131 in the current file; the function body is identical to the baseline).
+
+Hand count with the same rule as the CFG above (+1 for each `if`/`elif`, each `and`/`or`, each `except`, plus 1 for the function itself):
+
+| Construct | Count |
+|-----------|-------|
+| function start | 1 |
+| `if request.method == 'POST' and 'update_profile' in request.POST` | 2 (`if` and `and`) |
+| `if profile_form.is_valid()` | 1 |
+| `if request.method == 'POST' and 'update_contact' in request.POST` | 2 (`if` and `and`) |
+| `if contact_form.is_valid()` | 1 |
+| Total | **7** |
+
+The hand count equals the SonarQube value, so SonarQube counts each `and`/`or` as a decision, as our CFG does for the `or` in `admin_approve_leave` (D5). `profile` is not a business-rule function, so this calibrates the counting method only; the required comparison for `admin_approve_leave` is recorded in the table above.
