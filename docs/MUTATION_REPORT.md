@@ -88,7 +88,7 @@ mutmut export-cicd-stats
 
 The JSON from `mutmut export-cicd-stats` shows `total: 467`. The extra 152 mutants belong to the discarded first run (`register`, `user_login`, `user_logout`); they were never checked in this run and are excluded from the score.
 
-Evidence: `evidence/screenshots/A04_mutation_baseline.png`.
+Evidence: `evidence/screenshots/A05_mutation_baseline.png`.
 
 ---
 
@@ -131,7 +131,7 @@ Why five survived at first:
 * `clamp_*_removed`: no test approved a leave longer than the remaining balance, so `max(0, ...)` never changed an outcome.
 * `overlap_end_gte_to_gt`: no test applied for a leave that starts exactly on the last day of an existing pending leave.
 
-Evidence: `A05_mutation_custom_operators.png` (4 / 9, before the new tests).
+Evidence: `A06_mutation_custom.png` (4 / 9, before the new tests).
 
 ---
 
@@ -217,11 +217,11 @@ Final score per function:
 | `admin_approve_leave` | 84 / 95 | 88.4 % |
 | `admin_reject_leave` | 74 / 90 | 82.2 % |
 
-Custom operators: **9 / 9 killed** (was 4 / 9). Full suite: 233 passed, 29 xfailed.
+Custom operators: **9 / 9 killed** (was 4 / 9). Full suite at the final mutation run: 233 passed, 29 xfailed (current main: 235 passed, 28 xfailed).
 
 The score rose by 15.9 points. The mutants that were easiest to kill were weak assertions on flash messages, saved fields and email content, where a test already ran the line but never checked its result. The weakest area is `admin_reject_leave`, mainly because of the email block and the DEF-004 default value. The remaining survivors fall into three groups: message and email details that need direct-call or mocked-call assertions, one equivalent mutant, and three on the DEF-004 path.
 
-Evidence: `A06_mutation_final.png`.
+Evidence: `A07_mutation_final.png`.
 
 ---
 
